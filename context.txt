@@ -1,0 +1,220 @@
+## OBJETIVO: Desarrollar un Catálogo de Libros que ofrezca interacción textual (vía consola) con los usuarios, proporcionando al menos 5 opciones de interacción. Los libros se buscarán a través de una API específica.
+
+El menu en consola es el siguiente (Utiliza este menu exacto no lo cambies)
+
+Elija la opcion a traves de su numero:
+1. Buscar libro por titulo
+2. Listar libros registrados
+3. Listar autores registrados.
+4. Listar autores vivos en un determinado año
+5. Listar libros por idioma
+0. Salir
+
+Requisitos del sistema.
+
+
+1. Construyendo una solicitud de API:
+Descripción
+Construyendo el Cliente para Solicitudes (HttpClient)
+empleamos la clase HttpClient para realizar solicitudes a la API de libros y obtener datos esenciales. El uso de HttpClient en Java facilita la conexión y la obtención de respuestas de manera eficiente. Además, proporciona una base sólida para realizar operaciones HTTP de manera más estructurada y versátil. Explorar y entender el manejo de esta clase en Java optimiza el proceso de solicitud.
+Construyendo la Solicitud (HttpRequest)
+Además, nos sumergimos en el uso de la clase HttpRequest para configurar y personalizar nuestras solicitudes a la API de libros. La clase HttpRequest en Java nos brinda un control detallado sobre los parámetros de nuestras solicitudes, lo que resulta esencial para adaptar la consulta a nuestras necesidades específicas. Aprender a utilizar la clase HttpRequest no solo es crucial para el éxito de nuestro proyecto, sino que también proporciona una comprensión más profunda de cómo interactuar eficientemente con APIs en Java.
+Construyendo la Respuesta (HttpResponse)
+Finalmente, nos enfocamos en el uso de la interfaz HttpResponse para gestionar las respuestas recibidas de la API. La interfaz HttpResponse en Java ofrece una estructura que permite analizar y acceder a los diferentes elementos de una respuesta HTTP. Al entender cómo trabajar con esta interfaz, podrás extraer información significativa de las respuestas, como códigos de estado, encabezados y el cuerpo de la respuesta, que normalmente se presenta en formato JSON.
+
+2. Analizando las respuestas en formato JSON
+Descripción
+nos sumergimos en el análisis de la respuesta JSON utilizando la biblioteca Jackson en Java. La manipulación de datos JSON es esencial, ya que la mayoría de las respuestas de las API se presentan en este formato.
+
+→ Para facilitar el análisis de los datos que se obtendrán de la API, utiliza la documentacion que esta al final de este archivo txt
+
+Con la biblioteca Jackson, puedes realizar el mapeo eficiente de los datos JSON a objetos Java, facilitando así la extracción y manipulación de la información necesaria.
+
+→ No olvides agregar la biblioteca Jackson al proyecto como dependencia del archivo POM.xml - sugerimos usar la versión 2.16.
+
+Recuerda utilizar las clases proporcionadas por Jackson, como ObjectMapper, para acceder a las distintas propiedades de la respuesta JSON.
+
+3. Convertiendo los datos
+
+Descripción
+En esta etapa, llevaremos a cabo las conversiones con los datos de libros y autores, ahora que contamos con la información en nuestro poder.raised_hands
+
+Experimenta utilizando clases java para recibir los datos obtenidos mediante la API, transformar los atributos del cuerpo JSON a una clase Java y mostrar los resultados.
+
+Es fundamental crear métodos específicos para manejar estos datos, lo que hará que el código sea más modular y fácil de entender, como getters, setters and toString().
+
+→ No olvides utilizar las anotaciones @JsonIgnoreProperties y @JsonAlias para obtener los atributos deseados del cuerpo de respuesta json.
+
+4. Interactuando con el usuario
+Descripción
+En esta etapa del desafío, nos adentraremos en la interacción con el usuario. El método Main debe implementar la interfaz CommandLineRunner y su método run() donde deberás llamar un método para exhibir el menu. En este método, debes crear un bucle para presentar a tu usuario las opciones de insercion y consulta. El usuario deberá seleccionar un número que corresponderá a la opcion numérica y proporcionar los datos que la aplicación recibirá, utilizando la clase Scanner para capturar la entrada do usuário.
+
+Recuerda exhibirle al usuario las informaciones que han sido demandadas y informarle cuando hay un error. Además, es fundamental realizar pruebas exhaustivas para garantizar el correcto funcionamiento del programa, simulando diversas situaciones y recorridos para identificar y corregir posibles errores.
+
+5. Consultar libros
+
+En esta etapa realizamos consulta de libro en la API, con la ayuda de la URL base “https://gutendex.com/books/” (Utiliza la documentacion al final de este txt)
+
+En este caso, realizamos la consulta por título del libro en la API para retener el primer resultado obtenido. Un libro debe tener los siguientes atributos:
+
+Título;
+
+Autor;
+
+Idiomas;
+
+Número de Descargas.
+
+Con esta funcionalidad lista, será posible presentar en la consola un listado de todos los libros que ya fueron buscados.
+
+Además, también debes posibilitar al usuario ver un listado con base en el idioma que uno o más libros fueron escritos, con la ayuda de las derived queries.
+
+→ En este desafío vamos a considerar que un libro posee solo un idioma, para que las consultas hechas con tal objeto sean más comprensibles y sencillas. En otras palabras, nos quedaremos solo con el primer resultado de idioma de la lista de idiomas recibida.
+
+En resumen tenemos estas dos funcionalidades obligatorias en el proyecto:
+
+Búsqueda de libro por título
+
+Lista de todos los libros
+
+6. Consultar autores 
+omo podemos ver en la documentacion de la API, cada libro tiene datos relacionados con sus autores, en este caso el cuerpo de json recibe una lista de autores por libro, donde cada autor tiene tres características:
+
+Nombre;
+
+Año de nacimiento;
+
+Año de fallecimiento.
+
+→ En este desafío vamos a considerar que un libro posee solo un autor, para que las consultas hechas con tal objeto sean más comprensibles y sencillas. En otras palabras, nos quedaremos solo con el primer resultado de autor de la lista de autores recibida.
+
+Al guardar los datos de los autores, tendremos la opción de listado de los autores de los libros buscados.
+
+Además, pensando en los años de nacimiento y fallecimiento, es posible incluso realizar una consulta de autores vivos en un determinado año. ¿Qué te parece eso?
+
+En resumen tenemos estas dos funcionalidades obligatorias relacionadas a los autores:
+
+Lista de autores
+
+Listar autores vivos en determinado año
+
+
+7. Persistencia de datos
+Descripción
+Ha llegado el momento de enfocamos en construir una base de datos, con tablas y atributos relacionados a nuestros objetos de interés: Libro y Autor.
+
+En este desafío vamos a utilizar la base de datos llamada PostgreSQL, una de las bases de datos open source más utilizadas en el mercado.
+
+Sugerimos la creación de clases de entidad/modelo para Libro y Autor, así como también sus respectivas interfaces de repositorio para manejar inserción y consultas en la base de datos.
+
+→ No olvides usar las anotaciones correctas y de importar JpaRepository, porque estamos trabajando con un proyecto Spring con Spring Data JPA, así que puede manejar las funciones necesarias para nuestro desafío java con persistencia de datos.
+
+Al crear los repositorios de libros y autores, recuerda realizar la conversión de los atributos del libro presentes en el resultado json para un objeto java correspondiente al libro, así quedará más fácil manejar los datos obtenidos en tu proyecto.
+
+[IMPORTANTE] Al insertar un libro en la base también deberás insertar su autor y así mantener una relación entre los dos objetos vía atributo de identificación (o como lo llamamos, el famoso ID).
+
+La base de datos postgre es nombre: JavaChallenge user: postgre password: root
+
+8. Listando libros por idioma
+
+Una vez que ya tienes libros y autores guardados en tu base de datos, ¿qué tal exhibir estadísticas sobre ellos a tu usuario? Aprovecha los recursos de Streams de Java y derived queries para brindar tu usuario con estadísticas sobre la cantidad de libros en un determinado idioma en la base de datos.
+
+No es necesario crear opciones para todos los idiomas. Elija como mínimo dos idiomas.
+
+En resumen tenemos esta funcionalidad obligatoria en el proyecto:
+
+Exhibir cantidad de libros en un determinado idioma
+
+8. Listando autores vivos en determinado año 
+
+listar los autores vivos en determinado año. Para eso, debes utilizar las derived queries para recuperar todos los autores que estaban vivos en el año que el usuario te informará.
+
+→ Recuerda hacer pruebas para recibir adecuadamente los datos, porque esto te ayudará a aprender a lidiar con los valores inválidos que el usuário pueda ingresar en el sistema.
+
+
+
+
+
+
+
+## Documentacion de la API Gutendex JSON web API for Project Gutenberg ebook metadata https://gutendex.com/ 
+
+Documention
+For long-term use, please run your own server with the code and installation instructions on GitHub.
+
+Lists of Books
+Lists of book information in the database are queried using the API at /books (e.g. gutendex.com/books). Book data will be returned in the format
+
+{
+  "count": <number>,
+  "next": <string or null>,
+  "previous": <string or null>,
+  "results": <array of Books>
+}
+where results is an array of 0-32 book objects, next and previous are URLs to the next and previous pages of results, and count in the total number of books for the query on all pages combined.
+
+By default, books are ordered by popularity, determined by their numbers of downloads from Project Gutenberg.
+
+Parameters can also be added to book-list queries in a typical URL format. For example, to get the first page of written by authors alive after 1899 and published in English or French, you can go to /books?author_year_start=1900&languages=en,fr
+
+You can find available query parameters below.
+
+author_year_start and author_year_end
+Use these to find books with at least one author alive in a given range of years. They must have positive or negative integer values. For example, /books?author_year_end=-499 gives books with authors alive before 500 BCE, and /books?author_year_start=1800&author_year_end=1899 gives books with authors alive in the 19th Century.
+
+copyright
+Use this to find books with a certain copyright status: true for books with existing copyrights, false for books in the public domain in the USA, or null for books with no available copyright information. These can be combined with commas. For example, /books?copyright=true,false gives books with available copyright information.
+
+ids
+Use this to list books with Project Gutenberg ID numbers in a given list of numbers. They must be comma-separated positive integers. For example, /books?ids=11,12,13 gives books with ID numbers 11, 12, and 13.
+
+languages
+Use this to find books in any of a list of languages. They must be comma-separated, two-character language codes. For example, /books?languages=en gives books in English, and /books?languages=fr,fi gives books in either French or Finnish or both.
+
+mime_type
+Use this to find books with a given MIME type. Gutendex gives every book with a MIME type starting with the value. For example, /books?mime_type=text%2F gives books with types text/html, text/plain; charset=us-ascii, etc.; and /books?mime_type=text%2Fhtml gives books with types text/html, text/html; charset=utf-8, etc.
+
+search
+Use this to search author names and book titles with given words. They must be separated by a space (i.e. %20 in URL-encoded format) and are case-insensitive. For example, /books?search=dickens%20great includes Great Expectations by Charles Dickens.
+
+sort
+Use this to sort books: ascending for Project Gutenberg ID numbers from lowest to highest, descending for IDs highest to lowest, or popular (the default) for most popular to least popular by number of downloads.
+
+topic
+Use this to search for a case-insensitive key-phrase in books' bookshelves or subjects. For example, /books?topic=children gives books on the "Children's Literature" bookshelf, with the subject "Sick children -- Fiction", and so on.
+
+Individual Books
+Individual books can be found at /books/<id>, where <id> is the book's Project Gutenberg ID number. Error responses will appear in this format:
+
+{
+  "detail": <string of error message>
+}
+API Objects
+Types of JSON objects served by Gutendex are given below.
+
+Book
+{
+  "id": <number of Project Gutenberg ID>,
+  "title": <string>,
+  "subjects": <array of strings>,
+  "authors": <array of Persons>,
+  "summaries": <array of strings>,
+  "translators": <array of Persons>,
+  "bookshelves": <array of strings>,
+  "languages": <array of strings>,
+  "copyright": <boolean or null>,
+  "media_type": <string>,
+  "formats": <Format>,
+  "download_count": <number>
+}
+Format
+{
+  <string of MIME-type>: <string of URL>,
+  ...
+}
+Person
+{
+  "birth_year": <number or null>,
+  "death_year": <number or null>,
+  "name": <string>
+}
